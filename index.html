@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steam Store Page Builder — UK Game Marketing Lab</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0f172a;
+      color: #f1f5f9;
+      line-height: 1.45;
+    }
+
+    .topbar {
+      background: #090d16;
+      border-bottom: 1px solid #334155;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 16px;
+      color: #66c0f4;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px 14px;
+    }
+
+    .btn-gray {
+      background: #334155;
+      color: #f8fafc;
+    }
+
+    .btn-green {
+      background: linear-gradient(90deg, #75b022 5%, #588a1b 95%);
+      color: #ffffff;
+      padding: 10px 18px;
+      font-size: 14px;
+    }
+
+    .btn-blue {
+      background: #66c0f4;
+      color: #091320;
+    }
+
+    .btn-amber {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+
+    .wrap {
+      max-width: 1140px;
+      margin: 22px auto 64px;
+      padding: 0 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 840px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      color: #66c0f4;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 6px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label.field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .spec-line {
+      display: block;
+      font-size: 11px;
+      color: #93c5fd;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"], input[type="search"], textarea, select {
+      width: 100%;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 5px;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .selected-tags-box {
+      min-height: 38px;
+      padding: 6px 8px;
+      background: #0f172a;
+      border: 1px solid #475569;
+      border-radius: 5px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .active-tag-chip {
+      background: rgba(102, 192, 244, 0.22);
+      color: #66c0f4;
+      border: 1px solid rgba(102, 192, 244, 0.5);
+      border-radius: 3px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .active-tag-chip button {
+      background: none;
+      color: #fca5a5;
+      padding: 0 2px;
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .steam-tag-catalog {
+      max-height: 165px;
+      overflow-y: auto;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 5px;
+      padding: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .add-tag-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .add-tag-btn:hover {
+      border-color: #66c0f4;
+      color: #66c0f4;
+    }
+
+    .add-tag-btn.added {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .file-input-hidden {
+      display: none;
+    }
+
+    .drop-label {
+      display: block;
+      border: 2px dashed #66c0f4;
+      background: #0f172a;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .drop-label.over {
+      background: #172a45;
+      border-style: solid;
+    }
+
+    .drop-label strong {
+      color: #ffffff;
+      font-size: 13px;
+    }
+
+    .drop-label span {
+      display: block;
+      color: #94a3b8;
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    .thumb-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .thumb-item {
+      position: relative;
+      width: 96px;
+      height: 54px;
+      border: 1px solid #475569;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #090d16;
+    }
+
+    .thumb-item.sq {
+      width: 60px;
+      height: 60px;
+    }
+
+    .thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-item button {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      padding: 1px 5px;
+      font-size: 11px;
+      background: rgba(0, 0, 0, 0.85);
+      color: #fca5a5;
+    }
+
+    /* Steam Storefront Preview */
+    #steam-page {
+      display: none;
+      background: radial-gradient(circle at top, #243b55 0%, #1b2838 55%, #111822 100%);
+      color: #c6d4df;
+      min-height: 100vh;
+      padding-bottom: 70px;
+    }
+
+    .steam-header {
+      background: #171a21;
+      padding: 10px 0;
+      border-bottom: 1px solid #26303d;
+    }
+
+    .steam-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .steam-title {
+      font-size: 26px;
+      font-weight: 400;
+      color: #ffffff;
+      margin: 16px 0 12px;
+    }
+
+    .showcase {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    @media (max-width: 780px) {
+      .showcase { grid-template-columns: 1fr; }
+    }
+
+    .stage-col {
+      padding: 10px;
+      background: #0b1017;
+    }
+
+    .main-img-box {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #05080c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .main-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .strip {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      overflow-x: auto;
+    }
+
+    .strip img {
+      width: 92px;
+      height: 52px;
+      object-fit: cover;
+      border: 2px solid transparent;
+      cursor: pointer;
+      opacity: 0.75;
+    }
+
+    .strip img.active {
+      border-color: #fff;
+      opacity: 1;
+    }
+
+    .side-col {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .capsule-box {
+      width: 100%;
+      aspect-ratio: 920 / 430;
+      background: #0d1520;
+      border: 1px solid #2b3f57;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .capsule-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(102, 192, 244, 0.16);
+      color: #66c0f4;
+      padding: 2px 7px;
+      border-radius: 2px;
+      font-size: 11px;
+      margin: 2px 4px 2px 0;
+    }
+
+    .buy-box {
+      margin-top: 20px;
+      background: rgba(25, 40, 58, 0.85);
+      border: 1px solid rgba(102, 192, 244, 0.2);
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .price-pill {
+      background: #000;
+      color: #c6d4df;
+      padding: 8px 12px;
+      font-size: 13px;
+      border-radius: 2px;
+      margin-right: 8px;
+    }
+
+    .about-box {
+      margin-top: 12px;
+      white-space: pre-line;
+      color: #acb2b8;
+      font-size: 14px;
+    }
+
+    .capsule-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .capsule-card {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 10px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    .capsule-card img {
+      width: 100%;
+      height: 92px;
+      object-fit: cover;
+      display: block;
+      margin-top: 6px;
+      border-radius: 2px;
+    }
+
+    .app-icons-below {
+      margin-top: 26px;
+      background: #101822;
+      border: 1px solid #2b3f57;
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+
+    .app-icons-below h4 {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: #66c0f4;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .icons-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .icon-preview-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .icon-box-184 {
+      width: 48px;
+      height: 48px;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #090d16;
+      border: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-box-256 {
+      width: 32px;
+      height: 32px;
+      border-radius: 3px;
+      overflow: hidden;
+      background: #090d16;
+      border: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-box-184 img, .icon-box-256 img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .status-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #090d16;
+      border-top: 1px solid #334155;
+      padding: 6px 16px;
+      font-size: 12px;
+      color: #94a3b8;
+      z-index: 60;
+    }
+
+    /* Preserve dark storefront styling in PDF/print output */
+    @page {
+      size: auto;
+      margin: 10mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #1b2838 !important;
+        color: #c6d4df !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .topbar,
+      .status-bar,
+      #builder-page {
+        display: none !important;
+      }
+
+      #steam-page {
+        display: block !important;
+        background: radial-gradient(circle at top, #243b55 0%, #1b2838 55%, #111822 100%) !important;
+        color: #c6d4df !important;
+        min-height: auto !important;
+        padding-bottom: 16px !important;
+      }
+
+      .steam-header {
+        background: #171a21 !important;
+        border-bottom: 1px solid #26303d !important;
+      }
+
+      .steam-inner {
+        max-width: 100% !important;
+        padding: 0 8px !important;
+      }
+
+      .steam-title {
+        color: #ffffff !important;
+      }
+
+      .showcase {
+        display: grid !important;
+        grid-template-columns: 1.8fr 1fr !important;
+        background: #101822 !important;
+        border: 1px solid #2b3f57 !important;
+        break-inside: avoid;
+      }
+
+      .stage-col {
+        background: #0b1017 !important;
+      }
+
+      .main-img-box {
+        background: #05080c !important;
+      }
+
+      .side-col {
+        background: #131d29 !important;
+        color: #c6d4df !important;
+      }
+
+      .capsule-box {
+        background: #0d1520 !important;
+        border: 1px solid #2b3f57 !important;
+      }
+
+      .tag {
+        background: #1d364d !important;
+        color: #66c0f4 !important;
+      }
+
+      .buy-box {
+        background: #19283a !important;
+        border: 1px solid #2b3f57 !important;
+        break-inside: avoid;
+      }
+
+      .buy-box strong {
+        color: #ffffff !important;
+      }
+
+      .price-pill {
+        background: #090d16 !important;
+        color: #c6d4df !important;
+      }
+
+      .btn-green {
+        background: #669920 !important;
+        color: #ffffff !important;
+      }
+
+      .about-box {
+        color: #c6d4df !important;
+      }
+
+      .capsule-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 10px !important;
+      }
+
+      .capsule-card {
+        background: #101822 !important;
+        border: 1px solid #2b3f57 !important;
+        color: #c6d4df !important;
+        break-inside: avoid;
+      }
+
+      .app-icons-below {
+        background: #101822 !important;
+        border: 1px solid #2b3f57 !important;
+        color: #c6d4df !important;
+        break-inside: avoid;
+      }
+
+      .icon-box-184,
+      .icon-box-256 {
+        background: #090d16 !important;
+        border: 1px solid #334155 !important;
+      }
+    }
+  </style>
+</head>
+<body ondragover="event.preventDefault();" ondrop="event.preventDefault();">
+
+  <header class="topbar">
+    <h1 id="top-title">Steam Store Builder (UK £)</h1>
+    <div class="actions">
+      <button type="button" class="btn-gray" onclick="loadSample()">Load Sample</button>
+      <button type="button" class="btn-gray" onclick="resetAll()">Reset</button>
+      <button type="button" class="btn-amber" id="btn-pdf" onclick="exportPdf()">Export as PDF</button>
+      <button type="button" class="btn-green" id="btn-publish" onclick="publishPage()">Publish Store Page</button>
+      <button type="button" class="btn-blue" id="btn-back" style="display:none;" onclick="backToEdit()">← Edit Page</button>
+    </div>
+  </header>
+
+  <main id="builder-page" class="wrap">
+    <div class="grid">
+      <section class="card">
+        <h2>1. Game Details, Steam Tags &amp; Pitch</h2>
+
+        <div class="field">
+          <label class="field-label" for="in-title">Game Title</label>
+          <input type="text" id="in-title" placeholder="e.g., Sussex Express" />
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="in-dev">Developer / Publisher</label>
+          <input type="text" id="in-dev" placeholder="e.g., Coastal Pixel Lab" />
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="in-release">Release Date</label>
+          <input type="text" id="in-release" placeholder="e.g., Coming Soon or Q4 2026" />
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="in-price">Price (£ GBP)</label>
+          <select id="in-price" onchange="toggleCustomPrice()">
+            <option value="Free to Play">Free to Play</option>
+            <option value="£4.99">£4.99</option>
+            <option value="£7.99">£7.99</option>
+            <option value="£9.99" selected>£9.99</option>
+            <option value="£14.99">£14.99</option>
+            <option value="£19.99">£19.99</option>
+            <option value="custom">Custom £ Price...</option>
+          </select>
+          <input type="text" id="in-custom-price" placeholder="e.g., £12.49" style="display:none; margin-top:6px;" />
+        </div>
+
+        <div class="field">
+          <label class="field-label">Steam Tags (click from list to add)</label>
+          <span class="spec-line">Active tags on your store page (click × to remove):</span>
+          <div class="selected-tags-box" id="selected-tags-box"></div>
+
+          <input type="search" id="tag-search" placeholder="Filter Steam tags (e.g., Roguelike, Cozy, Shooter, Puzzle)..." oninput="renderTagCatalog()" style="margin-bottom:8px;" />
+          <div class="steam-tag-catalog" id="steam-tag-catalog"></div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="in-short">Short Pitch (Top Right Summary)</label>
+          <textarea id="in-short" placeholder="1–2 sentence hook explaining what the player does and why it's fun..."></textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="in-about">About This Game</label>
+          <textarea id="in-about" placeholder="Key mechanics, setting, progression, and standout features..."></textarea>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Required Store Assets &amp; Community Icons</h2>
+
+        <div class="field">
+          <label class="field-label">Header Capsule (Required)</label>
+          <span class="spec-line">920px × 430px • PNG or JPG • Game logo &amp; artwork only</span>
+          <input type="file" id="file-header" class="file-input-hidden" accept="image/png,image/jpeg,image/webp" onchange="onFileChange('header', this)" />
+          <label class="drop-label" for="file-header" ondragover="onDzOver(event, this)" ondragleave="onDzLeave(this)" ondrop="onDzDrop(event, this, 'header')">
+            <strong>Drag &amp; drop or click to choose Header Capsule</strong>
+            <span>920×430 PNG/JPG</span>
+          </label>
+          <div id="thumb-header" class="thumb-row"></div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Small Capsule (Required)</label>
+          <span class="spec-line">462px × 174px • PNG or JPG • Logo must stay readable at small sizes</span>
+          <input type="file" id="file-small" class="file-input-hidden" accept="image/png,image/jpeg,image/webp" onchange="onFileChange('small', this)" />
+          <label class="drop-label" for="file-small" ondragover="onDzOver(event, this)" ondragleave="onDzLeave(this)" ondrop="onDzDrop(event, this, 'small')">
+            <strong>Drag &amp; drop or click to choose Small Capsule</strong>
+            <span>462×174 PNG/JPG</span>
+          </label>
+          <div id="thumb-small" class="thumb-row"></div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Main Capsule (Required)</label>
+          <span class="spec-line">1232px × 706px • PNG or JPG • Hero artwork &amp; clear game logo</span>
+          <input type="file" id="file-main" class="file-input-hidden" accept="image/png,image/jpeg,image/webp" onchange="onFileChange('main', this)" />
+          <label class="drop-label" for="file-main" ondragover="onDzOver(event, this)" ondragleave="onDzLeave(this)" ondrop="onDzDrop(event, this, 'main')">
+            <strong>Drag &amp; drop or click to choose Main Capsule</strong>
+            <span>1232×706 PNG/JPG</span>
+          </label>
+          <div id="thumb-main" class="thumb-row"></div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Vertical Capsule (Required)</label>
+          <span class="spec-line">748px × 896px • PNG or JPG • Portrait layout for shelves &amp; sales</span>
+          <input type="file" id="file-vertical" class="file-input-hidden" accept="image/png,image/jpeg,image/webp" onchange="onFileChange('vertical', this)" />
+          <label class="drop-label" for="file-vertical" ondragover="onDzOver(event, this)" ondragleave="onDzLeave(this)" ondrop="onDzDrop(event, this, 'vertical')">
+            <strong>Drag &amp; drop or click to choose Vertical Capsule</strong>
+            <span>748×896 PNG/JPG</span>
+          </label>
+          <div id="thumb-vertical" class="thumb-row"></div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Screenshots (Required)</label>
+          <span class="spec-line">Minimum 1920px × 1080px (16:9 widescreen) • PNG or JPG • Gameplay images</span>
+          <input type="file" id="file-shots" class="file-input-hidden" accept="image/png,image/jpeg,image/webp" multiple onchange="onShotsChange(this)" />
+          <label class="drop-label" for="file-shots" ondragover="onDzOver(event, this)" ondragleave="onDzLeave(this)" ondrop="onDzShotsDrop(event, this)">
+            <strong>Drag &amp; drop or click to choose Screenshots</strong>
+            <span>1920×1080+ 16:9 PNG/JPG (multiple allowed)</span>
+          </label>
+          <div id="shots-thumbs" class="thumb-row"></div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Community App Icon (Required)</label>
+          <span class="spec-line">184px × 184px • .JPG • Square icon for Steam Community hub</span>
+          <input type="file" id="file-appIcon" class="file-input-hidden" accept="image/jpeg,image/jpg" onchange="onFileChange('appIcon', this)" />
+          <label class="drop-label" for="file-appIcon" ondragover="onDzOver(event, this)" ondragleave="onDzLeave(this)" ondrop="onDzDrop(event, this, 'appIcon')">
+            <strong>Drag &amp; drop or click to choose Community App Icon</strong>
+            <span>184×184 .JPG</span>
+          </label>
+          <div id="thumb-appIcon" class="thumb-row"></div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Shortcut Icon (Required)</label>
+          <span class="spec-line">256px × 256px • .PNG or .ICO • Game shortcut icon</span>
+          <input type="file" id="file-shortcutIcon" class="file-input-hidden" accept="image/png,image/x-icon,image/vnd.microsoft.icon" onchange="onFileChange('shortcutIcon', this)" />
+          <label class="drop-label" for="file-shortcutIcon" ondragover="onDzOver(event, this)" ondragleave="onDzLeave(this)" ondrop="onDzDrop(event, this, 'shortcutIcon')">
+            <strong>Drag &amp; drop or click to choose Shortcut Icon</strong>
+            <span>256×256 .PNG or .ICO</span>
+          </label>
+          <div id="thumb-shortcutIcon" class="thumb-row"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <section id="steam-page">
+    <div class="steam-header">
+      <div class="steam-inner" style="display:flex; justify-content:space-between; font-size:13px;">
+        <strong>STEAM &nbsp;|&nbsp; STORE</strong>
+        <span style="color:#66c0f4;">UK STOREFRONT PREVIEW (£)</span>
+      </div>
+    </div>
+
+    <div class="steam-inner">
+      <h2 class="steam-title" id="out-title">Untitled Game</h2>
+
+      <div class="showcase">
+        <div class="stage-col">
+          <div class="main-img-box" id="out-stage">
+            <span style="color:#8f98a0; font-size:13px;">No screenshots uploaded (1920×1080 min)</span>
+          </div>
+          <div class="strip" id="out-strip"></div>
+        </div>
+
+        <div class="side-col">
+          <div class="capsule-box" id="out-capsule">
+            <span style="color:#8f98a0;">No Header Capsule (920×430)</span>
+          </div>
+          <div id="out-short">No short summary entered.</div>
+          <div><strong style="color:#8f98a0;">DEVELOPER:</strong> <span id="out-dev" style="color:#66c0f4;">Student Studio</span></div>
+          <div><strong style="color:#8f98a0;">RELEASE DATE:</strong> <span id="out-release" style="color:#c6d4df;">Coming Soon</span></div>
+          <div>
+            <strong style="color:#8f98a0; display:block; margin-bottom:3px;">POPULAR USER-DEFINED TAGS:</strong>
+            <div id="out-tags"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="buy-box">
+        <strong id="out-buy-title" style="color:#fff; font-size:17px;">Buy Untitled Game</strong>
+        <div>
+          <span class="price-pill" id="out-price">£9.99</span>
+          <button type="button" class="btn-green" onclick="setStatus('Added to UK store cart preview')">Add to Cart</button>
+        </div>
+      </div>
+
+      <h3 style="color:#fff; border-bottom:1px solid #66c0f4; padding-bottom:4px; margin-top:24px; font-size:14px; text-transform:uppercase;">About This Game</h3>
+      <div class="about-box" id="out-about">No description entered.</div>
+
+      <h3 style="color:#fff; border-bottom:1px solid #66c0f4; padding-bottom:4px; margin-top:24px; font-size:14px; text-transform:uppercase;">Required Store Capsules</h3>
+      <div class="capsule-grid" id="out-capsules-grid"></div>
+
+      <div class="app-icons-below">
+        <h4>App Icons Preview</h4>
+        <div class="icons-row">
+          <div class="icon-preview-item">
+            <div class="icon-box-184" id="out-app-icon"><span style="color:#8f98a0; font-size:10px;">184×184</span></div>
+            <span>Community App Icon (184×184 .JPG)</span>
+          </div>
+          <div class="icon-preview-item">
+            <div class="icon-box-256" id="out-shortcut-icon"><span style="color:#8f98a0; font-size:9px;">256×256</span></div>
+            <span>Shortcut Icon (256×256 .PNG/.ICO)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="status-bar" id="status-bar">Ready — add Steam tags, upload required assets, or click Load Sample.</div>
+
+  <script>
+    var STEAM_TAGS = [
+      "Indie", "Action", "Adventure", "Casual", "RPG", "Simulation", "Strategy",
+      "Singleplayer", "Multiplayer", "Co-op", "Online Co-Op", "Local Co-Op",
+      "Action Roguelike", "Roguelike", "Roguelite", "Platformer", "2D Platformer",
+      "3D Platformer", "Shooter", "First-Person", "Third-Person", "Top-Down",
+      "Puzzle", "Puzzle Platformer", "Visual Novel", "Horror", "Psychological Horror",
+      "Survival", "Open World", "Sandbox", "Metroidvania", "Tower Defense",
+      "Deckbuilder", "Turn-Based Strategy", "Turn-Based Tactics", "Stealth",
+      "Racing", "Sports", "Cozy", "Relaxing", "Retro", "Pixel Graphics",
+      "Stylized", "Hand-drawn", "Anime", "Sci-fi", "Cyberpunk", "Fantasy",
+      "Post-apocalyptic", "Mystery", "Story Rich", "Atmospheric", "Bullet Hell",
+      "Bullet Heaven", "Rhythm", "Farming Sim", "City Builder", "Life Sim"
+    ];
+
+    var activeTags = ["Indie", "Action"];
+
+    var assets = {
+      header: "",
+      small: "",
+      main: "",
+      vertical: "",
+      appIcon: "",
+      shortcutIcon: "",
+      shots: []
+    };
+
+    function setStatus(msg) {
+      var el = document.getElementById("status-bar");
+      if (el) el.textContent = msg;
+    }
+
+    function renderSelectedTags() {
+      var box = document.getElementById("selected-tags-box");
+      box.innerHTML = "";
+      if (!activeTags.length) {
+        box.innerHTML = '<span style="color:#94a3b8; font-size:12px;">Click tags below to add them...</span>';
+        return;
+      }
+      for (var i = 0; i < activeTags.length; i++) {
+        var tag = activeTags[i];
+        var chip = document.createElement("span");
+        chip.className = "active-tag-chip";
+        chip.appendChild(document.createTextNode(tag));
+
+        var rm = document.createElement("button");
+        rm.type = "button";
+        rm.textContent = "×";
+        rm.setAttribute("data-idx", String(i));
+        rm.onclick = function () {
+          var idx = parseInt(this.getAttribute("data-idx"), 10);
+          activeTags.splice(idx, 1);
+          renderSelectedTags();
+          renderTagCatalog();
+        };
+        chip.appendChild(rm);
+        box.appendChild(chip);
+      }
+    }
+
+    function addSteamTag(tag) {
+      if (activeTags.indexOf(tag) !== -1) return;
+      activeTags.push(tag);
+      renderSelectedTags();
+      renderTagCatalog();
+      setStatus("Added tag: " + tag);
+    }
+
+    function renderTagCatalog() {
+      var query = (document.getElementById("tag-search").value || "").trim().toLowerCase();
+      var catalog = document.getElementById("steam-tag-catalog");
+      catalog.innerHTML = "";
+
+      for (var i = 0; i < STEAM_TAGS.length; i++) {
+        var t = STEAM_TAGS[i];
+        if (query && t.toLowerCase().indexOf(query) === -1) continue;
+        var already = activeTags.indexOf(t) !== -1;
+
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "add-tag-btn" + (already ? " added" : "");
+        btn.textContent = (already ? "✓ " : "+ ") + t;
+        btn.disabled = already;
+        btn.setAttribute("data-tag", t);
+        btn.onclick = function () {
+          addSteamTag(this.getAttribute("data-tag"));
+        };
+        catalog.appendChild(btn);
+      }
+    }
+
+    function toggleCustomPrice() {
+      var sel = document.getElementById("in-price").value;
+      document.getElementById("in-custom-price").style.display = (sel === "custom") ? "block" : "none";
+    }
+
+    function getFormattedPrice() {
+      var sel = document.getElementById("in-price").value;
+      if (sel === "custom") {
+        var raw = document.getElementById("in-custom-price").value.trim();
+        if (!raw) return "£9.99";
+        return raw.charAt(0) === "£" ? raw : "£" + raw;
+      }
+      return sel;
+    }
+
+    function readFileUrl(file, cb) {
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function (ev) {
+        cb(ev.target.result, file.name || "image");
+      };
+      reader.onerror = function () {
+        setStatus("Could not read file: " + (file.name || "image"));
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function onFileChange(key, inputEl) {
+      if (inputEl && inputEl.files && inputEl.files[0]) {
+        applySingleFile(key, inputEl.files[0]);
+        inputEl.value = "";
+      }
+    }
+
+    function applySingleFile(key, file) {
+      readFileUrl(file, function (url, name) {
+        assets[key] = url;
+        renderSingleThumb(key, name);
+        setStatus("Uploaded " + key + " (" + name + ")");
+      });
+    }
+
+    function renderSingleThumb(key, name) {
+      var container = document.getElementById("thumb-" + key);
+      if (!container) return;
+      container.innerHTML = "";
+      if (!assets[key]) return;
+
+      var item = document.createElement("div");
+      item.className = "thumb-item" + ((key === "appIcon" || key === "shortcutIcon") ? " sq" : "");
+
+      var img = document.createElement("img");
+      img.src = assets[key];
+      img.alt = name || key;
+      item.appendChild(img);
+
+      var del = document.createElement("button");
+      del.type = "button";
+      del.textContent = "×";
+      del.setAttribute("data-key", key);
+      del.onclick = function () {
+        var k = this.getAttribute("data-key");
+        assets[k] = "";
+        renderSingleThumb(k, "");
+        setStatus("Removed " + k);
+      };
+      item.appendChild(del);
+      container.appendChild(item);
+    }
+
+    function onShotsChange(inputEl) {
+      if (inputEl && inputEl.files && inputEl.files.length) {
+        applyShotFiles(inputEl.files);
+        inputEl.value = "";
+      }
+    }
+
+    function applyShotFiles(fileList) {
+      for (var i = 0; i < fileList.length; i++) {
+        readFileUrl(fileList[i], function (url, name) {
+          assets.shots.push({ url: url, name: name });
+          renderShotThumbs();
+          setStatus("Uploaded " + assets.shots.length + " screenshot(s)");
+        });
+      }
+    }
+
+    function renderShotThumbs() {
+      var box = document.getElementById("shots-thumbs");
+      box.innerHTML = "";
+      for (var i = 0; i < assets.shots.length; i++) {
+        var item = document.createElement("div");
+        item.className = "thumb-item";
+
+        var img = document.createElement("img");
+        img.src = assets.shots[i].url;
+        img.alt = assets.shots[i].name;
+        item.appendChild(img);
+
+        var del = document.createElement("button");
+        del.type = "button";
+        del.textContent = "×";
+        del.setAttribute("data-idx", String(i));
+        del.onclick = function () {
+          var idx = parseInt(this.getAttribute("data-idx"), 10);
+          assets.shots.splice(idx, 1);
+          renderShotThumbs();
+          setStatus("Removed screenshot");
+        };
+        item.appendChild(del);
+        box.appendChild(item);
+      }
+    }
+
+    function onDzOver(e, el) {
+      e.preventDefault();
+      e.stopPropagation();
+      el.classList.add("over");
+    }
+
+    function onDzLeave(el) {
+      el.classList.remove("over");
+    }
+
+    function onDzDrop(e, el, key) {
+      e.preventDefault();
+      e.stopPropagation();
+      el.classList.remove("over");
+      var files = e.dataTransfer && e.dataTransfer.files;
+      if (files && files.length) {
+        applySingleFile(key, files[0]);
+      }
+    }
+
+    function onDzShotsDrop(e, el) {
+      e.preventDefault();
+      e.stopPropagation();
+      el.classList.remove("over");
+      var files = e.dataTransfer && e.dataTransfer.files;
+      if (files && files.length) {
+        applyShotFiles(files);
+      }
+    }
+
+    function publishPage() {
+      try {
+        var title = (document.getElementById("in-title").value || "").trim() || "Untitled Indie Game";
+        var dev = (document.getElementById("in-dev").value || "").trim() || "Student Studio";
+        var release = (document.getElementById("in-release").value || "").trim() || "Coming Soon";
+        var price = getFormattedPrice();
+        var shortTxt = (document.getElementById("in-short").value || "").trim() || "Add a short summary in the builder.";
+        var aboutTxt = (document.getElementById("in-about").value || "").trim() || "Add your game description in the builder.";
+
+        document.getElementById("out-title").textContent = title;
+        document.getElementById("out-buy-title").textContent = "Buy " + title;
+        document.getElementById("out-dev").textContent = dev;
+        document.getElementById("out-release").textContent = release;
+        document.getElementById("out-price").textContent = price;
+        document.getElementById("out-short").textContent = shortTxt;
+        document.getElementById("out-about").textContent = aboutTxt;
+
+        var tagsOut = document.getElementById("out-tags");
+        tagsOut.innerHTML = "";
+        var tagsList = activeTags.length ? activeTags : ["Indie"];
+        for (var i = 0; i < tagsList.length; i++) {
+          var pill = document.createElement("span");
+          pill.className = "tag";
+          pill.textContent = tagsList[i];
+          tagsOut.appendChild(pill);
+        }
+
+        var capBox = document.getElementById("out-capsule");
+        capBox.innerHTML = "";
+        if (assets.header) {
+          var capImg = document.createElement("img");
+          capImg.src = assets.header;
+          capImg.alt = "Header Capsule";
+          capBox.appendChild(capImg);
+        } else {
+          capBox.textContent = "No Header Capsule (920×430)";
+        }
+
+        var stage = document.getElementById("out-stage");
+        var strip = document.getElementById("out-strip");
+        stage.innerHTML = "";
+        strip.innerHTML = "";
+        if (assets.shots.length > 0) {
+          showStageShot(0);
+          for (var j = 0; j < assets.shots.length; j++) {
+            var thumb = document.createElement("img");
+            thumb.src = assets.shots[j].url;
+            thumb.alt = assets.shots[j].name;
+            thumb.className = (j === 0) ? "active" : "";
+            thumb.setAttribute("data-idx", String(j));
+            thumb.onclick = function () {
+              showStageShot(parseInt(this.getAttribute("data-idx"), 10));
+            };
+            strip.appendChild(thumb);
+          }
+        } else {
+          stage.textContent = "No screenshots uploaded (1920×1080 min)";
+        }
+
+        var capGrid = document.getElementById("out-capsules-grid");
+        capGrid.innerHTML = "";
+        var caps = [
+          { label: "Small Capsule (462×174)", src: assets.small },
+          { label: "Main Capsule (1232×706)", src: assets.main },
+          { label: "Vertical Capsule (748×896)", src: assets.vertical }
+        ];
+        for (var k = 0; k < caps.length; k++) {
+          var card = document.createElement("div");
+          card.className = "capsule-card";
+          var strong = document.createElement("strong");
+          strong.textContent = caps[k].label;
+          card.appendChild(strong);
+
+          if (caps[k].src) {
+            var cImg = document.createElement("img");
+            cImg.src = caps[k].src;
+            cImg.alt = caps[k].label;
+            card.appendChild(cImg);
+          } else {
+            var miss = document.createElement("div");
+            miss.style.color = "#8f98a0";
+            miss.style.marginTop = "6px";
+            miss.textContent = "Not uploaded";
+            card.appendChild(miss);
+          }
+          capGrid.appendChild(card);
+        }
+
+        var appIconBox = document.getElementById("out-app-icon");
+        appIconBox.innerHTML = "";
+        if (assets.appIcon) {
+          var aImg = document.createElement("img");
+          aImg.src = assets.appIcon;
+          aImg.alt = "Community App Icon";
+          appIconBox.appendChild(aImg);
+        } else {
+          appIconBox.textContent = "184×184";
+        }
+
+        var shortIconBox = document.getElementById("out-shortcut-icon");
+        shortIconBox.innerHTML = "";
+        if (assets.shortcutIcon) {
+          var sImg = document.createElement("img");
+          sImg.src = assets.shortcutIcon;
+          sImg.alt = "Shortcut Icon";
+          shortIconBox.appendChild(sImg);
+        } else {
+          shortIconBox.textContent = "256×256";
+        }
+
+        document.getElementById("builder-page").style.display = "none";
+        document.getElementById("steam-page").style.display = "block";
+        document.getElementById("btn-publish").style.display = "none";
+        document.getElementById("btn-back").style.display = "inline-block";
+        document.getElementById("top-title").textContent = "Published: " + title + " (" + price + ")";
+        document.title = title + " — Steam Storefront PDF";
+        window.scrollTo(0, 0);
+        setStatus("Published UK store page for " + title);
+      } catch (err) {
+        setStatus("Publish error: " + (err && err.message ? err.message : "unknown error"));
+      }
+    }
+
+    function exportPdf() {
+      var steamVisible = document.getElementById("steam-page").style.display === "block";
+      var runPrint = function () {
+        setStatus("Tip: tick 'Background graphics' in the print dialog so dark Steam colours stay intact.");
+        window.print();
+      };
+      if (!steamVisible) {
+        publishPage();
+        setTimeout(runPrint, 120);
+      } else {
+        runPrint();
+      }
+    }
+
+    function showStageShot(idx) {
+      if (!assets.shots[idx]) return;
+      var stage = document.getElementById("out-stage");
+      stage.innerHTML = "";
+      var img = document.createElement("img");
+      img.src = assets.shots[idx].url;
+      img.alt = assets.shots[idx].name;
+      stage.appendChild(img);
+
+      var thumbs = document.getElementById("out-strip").getElementsByTagName("img");
+      for (var i = 0; i < thumbs.length; i++) {
+        thumbs[i].className = (i === idx) ? "active" : "";
+      }
+    }
+
+    function backToEdit() {
+      document.getElementById("steam-page").style.display = "none";
+      document.getElementById("builder-page").style.display = "block";
+      document.getElementById("btn-publish").style.display = "inline-block";
+      document.getElementById("btn-back").style.display = "none";
+      document.getElementById("top-title").textContent = "Steam Store Builder (UK £)";
+      document.title = "Steam Store Page Builder — UK Game Marketing Lab";
+      setStatus("Returned to builder");
+    }
+
+    function makeDemoImage(bg, accent, title, sub, w, h) {
+      var c = document.createElement("canvas");
+      c.width = w;
+      c.height = h;
+      var ctx = c.getContext("2d");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = Math.max(2, Math.round(Math.min(w, h) * 0.02));
+      ctx.strokeRect(6, 6, w - 12, h - 12);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold " + Math.max(13, Math.round(Math.min(w, h) * 0.14)) + "px Arial";
+      ctx.textAlign = "center";
+      ctx.fillText(title, w / 2, h / 2);
+      if (sub) {
+        ctx.fillStyle = accent;
+        ctx.font = Math.max(10, Math.round(Math.min(w, h) * 0.08)) + "px Arial";
+        ctx.fillText(sub, w / 2, h / 2 + Math.round(Math.min(w, h) * 0.14));
+      }
+      return c.toDataURL("image/png");
+    }
+
+    function loadSample() {
+      document.getElementById("in-title").value = "Sussex Express";
+      document.getElementById("in-dev").value = "Brighton Track Collective";
+      document.getElementById("in-release").value = "November 2026";
+      document.getElementById("in-price").value = "£14.99";
+      toggleCustomPrice();
+      activeTags = ["Action", "Platformer", "Indie", "Atmospheric"];
+      renderSelectedTags();
+      renderTagCatalog();
+      document.getElementById("in-short").value = "Race coastal cliff railways before storm tides hit in a high-speed indie platformer.";
+      document.getElementById("in-about").value = "Master momentum, signal switches, and tight timing across 20 coastal routes.";
+
+      assets.header = makeDemoImage("#132238", "#66c0f4", "SUSSEX EXPRESS", "920×430", 460, 215);
+      assets.small = makeDemoImage("#1a2d47", "#75b022", "SUSSEX", "462×174", 231, 87);
+      assets.main = makeDemoImage("#102033", "#66c0f4", "SUSSEX EXPRESS", "1232×706", 616, 353);
+      assets.vertical = makeDemoImage("#1d293a", "#f59e0b", "SUSSEX", "748×896", 374, 448);
+      assets.appIcon = makeDemoImage("#172a45", "#66c0f4", "SE", "", 184, 184);
+      assets.shortcutIcon = makeDemoImage("#75b022", "#ffffff", "SE", "", 256, 256);
+      assets.shots = [
+        { url: makeDemoImage("#1b2838", "#66c0f4", "GAMEPLAY 01", "1920×1080+", 640, 360), name: "shot1.png" },
+        { url: makeDemoImage("#261d38", "#75b022", "GAMEPLAY 02", "Cliff Run", 640, 360), name: "shot2.png" }
+      ];
+
+      ["header", "small", "main", "vertical", "appIcon", "shortcutIcon"].forEach(function (k) {
+        renderSingleThumb(k, k);
+      });
+      renderShotThumbs();
+      setStatus("Loaded UK sample game (£14.99) — click Publish Store Page or Export as PDF!");
+    }
+
+    function resetAll() {
+      document.getElementById("in-title").value = "";
+      document.getElementById("in-dev").value = "";
+      document.getElementById("in-release").value = "";
+      document.getElementById("in-price").value = "£9.99";
+      document.getElementById("in-custom-price").value = "";
+      toggleCustomPrice();
+      activeTags = ["Indie"];
+      renderSelectedTags();
+      renderTagCatalog();
+      document.getElementById("in-short").value = "";
+      document.getElementById("in-about").value = "";
+
+      assets.header = "";
+      assets.small = "";
+      assets.main = "";
+      assets.vertical = "";
+      assets.appIcon = "";
+      assets.shortcutIcon = "";
+      assets.shots = [];
+
+      ["header", "small", "main", "vertical", "appIcon", "shortcutIcon"].forEach(function (k) {
+        renderSingleThumb(k, "");
+      });
+      renderShotThumbs();
+      backToEdit();
+      setStatus("Form reset");
+    }
+
+    renderSelectedTags();
+    renderTagCatalog();
+  </script>
+</body>
+</html>
